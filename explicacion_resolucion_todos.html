@@ -1250,50 +1250,50 @@
             </thead>
             <tbody>
               <tr>
-                <th>Inicial</th>
-                <td data-label="Elemento actual">—</td>
+                <th>Inicial (i = 0)</th>
+                <td data-label="Elemento actual"><code>420</code> · Cacao Fino · stock 35</td>
                 <td data-label="Comparaciones">0</td>
                 <td data-label="Desplazamientos">0</td>
                 <td data-label="Estado" class="mono-seq">[420, 115, 780, 230, 510, 105, 360]</td>
               </tr>
               <tr>
                 <th>i = 1</th>
-                <td data-label="Elemento actual"><code>115</code> · Cafe Arabe</td>
+                <td data-label="Elemento actual"><code>115</code> · Cafe Arabe · stock 50</td>
                 <td data-label="Comparaciones">1 (420 &gt; 115)</td>
                 <td data-label="Desplazamientos">1 (420 → [1])</td>
                 <td data-label="Estado" class="mono-seq">[<strong>115</strong>, 420, 780, 230, 510, 105, 360]</td>
               </tr>
               <tr>
                 <th>i = 2</th>
-                <td data-label="Elemento actual"><code>780</code> · Camaron Entero</td>
+                <td data-label="Elemento actual"><code>780</code> · Camaron Entero · stock 20</td>
                 <td data-label="Comparaciones">1 (420 ≤ 780)</td>
                 <td data-label="Desplazamientos">0</td>
                 <td data-label="Estado" class="mono-seq">[115, 420, <strong>780</strong>, 230, 510, 105, 360]</td>
               </tr>
               <tr>
                 <th>i = 3</th>
-                <td data-label="Elemento actual"><code>230</code> · Atun Lomo</td>
+                <td data-label="Elemento actual"><code>230</code> · Atun Lomo · stock 40</td>
                 <td data-label="Comparaciones">3 (780, 420, 115)</td>
                 <td data-label="Desplazamientos">2 (780→[3], 420→[2])</td>
                 <td data-label="Estado" class="mono-seq">[115, <strong>230</strong>, 420, 780, 510, 105, 360]</td>
               </tr>
               <tr>
                 <th>i = 4</th>
-                <td data-label="Elemento actual"><code>510</code> · Banano Export</td>
+                <td data-label="Elemento actual"><code>510</code> · Banano Export · stock 80</td>
                 <td data-label="Comparaciones">2 (780, 420)</td>
                 <td data-label="Desplazamientos">1 (780 → [4])</td>
                 <td data-label="Estado" class="mono-seq">[115, 230, 420, <strong>510</strong>, 780, 105, 360]</td>
               </tr>
               <tr>
                 <th>i = 5</th>
-                <td data-label="Elemento actual"><code>105</code> · Maiz Duro</td>
+                <td data-label="Elemento actual"><code>105</code> · Maiz Duro · stock 65</td>
                 <td data-label="Comparaciones">5 (780, 510, 420, 230, 115)</td>
                 <td data-label="Desplazamientos">5 (todos → +1)</td>
                 <td data-label="Estado" class="mono-seq">[<strong>105</strong>, 115, 230, 420, 510, 780, 360]</td>
               </tr>
               <tr>
                 <th>i = 6</th>
-                <td data-label="Elemento actual"><code>360</code> · Yuca Fresca</td>
+                <td data-label="Elemento actual"><code>360</code> · Yuca Fresca · stock 25</td>
                 <td data-label="Comparaciones">4 (780, 510, 420, 230)</td>
                 <td data-label="Desplazamientos">3 (780→[6], 510→[5], 420→[4])</td>
                 <td data-label="Estado" class="mono-seq">[105, 115, 230, <strong>360</strong>, 420, 510, 780]</td>
@@ -1650,7 +1650,7 @@ Lote{codigo=780, nombre='Camaron Entero', stock=20}<br>
           sortedEnd: 0,
           actualIdx: -1,
           moved: [],
-          title: "Estado inicial (sin ordenar)",
+          title: "Estado inicial (i = 0 · 420 · Cacao Fino · stock 35)",
           detail: "El subarreglo [0] = 420 se asume ordenado. Empezamos en i = 1."
         },
         {
@@ -1658,7 +1658,7 @@ Lote{codigo=780, nombre='Camaron Entero', stock=20}<br>
           sortedEnd: 1,
           actualIdx: 0,
           moved: [1],
-          title: "Pasada i = 1 · actual = 115 (Cafe Arabe)",
+          title: "Pasada i = 1 · actual = 115 (Cafe Arabe · stock 50)",
           detail: "420 > 115 se desplaza a índice [1]. Se inserta 115 en índice [0]."
         },
         {
@@ -1666,7 +1666,7 @@ Lote{codigo=780, nombre='Camaron Entero', stock=20}<br>
           sortedEnd: 2,
           actualIdx: 2,
           moved: [],
-          title: "Pasada i = 2 · actual = 780 (Camaron Entero)",
+          title: "Pasada i = 2 · actual = 780 (Camaron Entero · stock 20)",
           detail: "420 ≤ 780: no requiere desplazamientos; 780 permanece en [2]."
         },
         {
@@ -1674,7 +1674,7 @@ Lote{codigo=780, nombre='Camaron Entero', stock=20}<br>
           sortedEnd: 3,
           actualIdx: 1,
           moved: [2, 3],
-          title: "Pasada i = 3 · actual = 230 (Atun Lomo)",
+          title: "Pasada i = 3 · actual = 230 (Atun Lomo · stock 40)",
           detail: "780 y 420 se desplazan a la derecha; 230 se inserta en [1]."
         },
         {
@@ -1682,7 +1682,7 @@ Lote{codigo=780, nombre='Camaron Entero', stock=20}<br>
           sortedEnd: 4,
           actualIdx: 3,
           moved: [4],
-          title: "Pasada i = 4 · actual = 510 (Banano Export)",
+          title: "Pasada i = 4 · actual = 510 (Banano Export · stock 80)",
           detail: "780 se desplaza a [4]; 510 se inserta en [3]."
         },
         {
@@ -1690,7 +1690,7 @@ Lote{codigo=780, nombre='Camaron Entero', stock=20}<br>
           sortedEnd: 5,
           actualIdx: 0,
           moved: [1, 2, 3, 4, 5],
-          title: "Pasada i = 5 · actual = 105 (Maiz Duro)",
+          title: "Pasada i = 5 · actual = 105 (Maiz Duro · stock 65)",
           detail: "Es el menor código: los 5 elementos previos se desplazan +1 y 105 ocupa [0]."
         },
         {
@@ -1698,7 +1698,7 @@ Lote{codigo=780, nombre='Camaron Entero', stock=20}<br>
           sortedEnd: 6,
           actualIdx: 3,
           moved: [4, 5, 6],
-          title: "Pasada i = 6 · actual = 360 (Yuca Fresca) — ¡Ordenado!",
+          title: "Pasada i = 6 · actual = 360 (Yuca Fresca · stock 25) — ¡Ordenado!",
           detail: "780, 510 y 420 se desplazan a la derecha; 360 entra en [3]. Catálogo listo."
         }
       ];
