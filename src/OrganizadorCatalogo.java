@@ -7,9 +7,20 @@ public class OrganizadorCatalogo {
      * apoyandose en compareTo(...).
      */
     public void ordenarPorCodigo(LoteProducto[] catalogo) {
-        // TODO 1: Implemente aqui el ordenamiento ascendente del arreglo catalogo.
-        if (catalogo == null) {
+        if (catalogo == null || catalogo.length < 2) {
             return;
+        }
+
+        // Insertion Sort ascendente por codigo usando compareTo(...)
+        for (int i = 1; i < catalogo.length; i++) {
+            LoteProducto actual = catalogo[i];
+            int j = i - 1;
+
+            while (j >= 0 && catalogo[j].compareTo(actual) > 0) {
+                catalogo[j + 1] = catalogo[j];
+                j--;
+            }
+            catalogo[j + 1] = actual;
         }
     }
 
