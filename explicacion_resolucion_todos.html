@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resolución TODO 1 y TODO 2 — EDA Unidad 3 · ESPAM MFL</title>
+  <style>
+    :root {
+      --paper: #faf4e8;
+      --paper-alt: #f3ead8;
+      --surface: #ffffff;
+      --ink: #141210;
+      --ink-soft: #3d3832;
+      --vermilion: #ff4b2b;
+      --cobalt: #1e4dff;
+      --marigold: #ffd200;
+      --emerald: #00a878;
+      --coral: #ff5c9e;
+      --sky: #33c5ff;
+      --border: 3px solid var(--ink);
+      --border-thin: 2px solid var(--ink);
+      --shadow: 6px 6px 0 var(--ink);
+      --shadow-sm: 4px 4px 0 var(--ink);
+      --shadow-lg: 10px 10px 0 var(--ink);
+      --radius: 14px;
+      --font-display: "Arial Black", "Impact", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+      --font-body: "Inter", "Segoe UI", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(rgba(20, 18, 16, 0.08) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+    }
+
+    /* Decorative top geometric ribbon */
+    .ribbon {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1.5fr 1fr 1.8fr;
+      height: 14px;
+      border-bottom: var(--border);
+    }
+    .ribbon span:nth-child(1) { background: var(--vermilion); }
+    .ribbon span:nth-child(2) { background: var(--marigold); }
+    .ribbon span:nth-child(3) { background: var(--cobalt); }
+    .ribbon span:nth-child(4) { background: var(--coral); }
+    .ribbon span:nth-child(5) { background: var(--emerald); }
+
+    .container {
+      width: min(1160px, 100% - 2rem);
+      margin-inline: auto;
+      padding-block: 1.5rem 4rem;
+    }
+
+    /* Navigation bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      margin-bottom: 1.75rem;
+      padding: 0.85rem 1.15rem;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 28px;
+      height: 28px;
+      border: var(--border-thin);
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-mark i:nth-child(1) { background: var(--vermilion); }
+    .brand-mark i:nth-child(2) { background: var(--marigold); border-radius: 0 0 0 100%; }
+    .brand-mark i:nth-child(3) { background: var(--cobalt); }
+    .brand-mark i:nth-child(4) { background: var(--emerald); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.7rem;
+      border: var(--border-thin);
+      border-radius: 999px;
+      background: var(--paper);
+      transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      background: var(--marigold);
+      transform: translate(-2px, -2px);
+      outline: none;
+    }
+
+    .btn-motion {
+      font: inherit;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 0.38rem 0.8rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: var(--border-thin);
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .btn-motion:hover,
+    .btn-motion:focus-visible {
+      background: var(--sky);
+      transform: translate(-1px, -1px);
+      outline: none;
+    }
+
+    /* Hero section - Abstract Bauhaus composition */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.5rem;
+      align-items: stretch;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-copy {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: var(--border-thin);
+      border-radius: 999px;
+      background: var(--marigold);
+      color: var(--ink);
+    }
+    .tag--cobalt { background: var(--cobalt); color: #fff; }
+    .tag--emerald { background: var(--emerald); color: #fff; }
+    .tag--vermilion { background: var(--vermilion); color: #fff; }
+    .tag--coral { background: var(--coral); color: var(--ink); }
+    .tag--sky { background: var(--sky); color: var(--ink); }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+
+    h1 .hl-vermilion {
+      display: inline-block;
+      background: var(--vermilion);
+      color: #fff;
+      padding: 0.04em 0.22em;
+      border: var(--border-thin);
+      transform: rotate(-1.5deg);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    h1 .hl-cobalt {
+      display: inline-block;
+      background: var(--cobalt);
+      color: #fff;
+      padding: 0.04em 0.22em;
+      border: var(--border-thin);
+      transform: rotate(1deg);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .hero-desc {
+      margin: 0 0 1.4rem;
+      font-size: 1.04rem;
+      color: var(--ink-soft);
+      max-width: 58ch;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      padding-top: 1.1rem;
+      border-top: var(--border-thin);
+    }
+
+    .meta-pill {
+      background: var(--paper);
+      border: var(--border-thin);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+    }
+    .meta-pill small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-soft);
+    }
+    .meta-pill strong {
+      font-size: 0.92rem;
+    }
+
+    .hero-art {
+      background: var(--marigold);
+      border: var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      padding: 0.75rem;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      min-height: 290px;
+    }
+
+    .hero-art svg {
+      width: 100%;
+      height: 100%;
+      max-height: 390px;
+      display: block;
+    }
+
+    /* Kinetic ambient motion (opt-in via prefers-reduced-motion) */
+    @keyframes float-y {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes spin-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes tilt-wave {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      body:not(.motion-paused) .anim-float {
+        animation: float-y 5.5s ease-in-out infinite;
+      }
+      body:not(.motion-paused) .anim-float-delay {
+        animation: float-y 6.4s ease-in-out -2s infinite;
+      }
+      body:not(.motion-paused) .anim-spin {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spin-slow 24s linear infinite;
+      }
+      body:not(.motion-paused) .anim-tilt {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: tilt-wave 7s ease-in-out infinite;
+      }
+    }
+
+    /* Summary KPI strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .kpi-card {
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem 1.15rem;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: transform 0.16s ease;
+    }
+    .kpi-card:hover {
+      transform: translate(-3px, -3px);
+    }
+    .kpi-card--1 { background: #fff0ec; border-top: 8px solid var(--vermilion); }
+    .kpi-card--2 { background: #eef3ff; border-top: 8px solid var(--cobalt); }
+    .kpi-card--3 { background: #fff9d6; border-top: 8px solid var(--marigold); }
+    .kpi-card--4 { background: #e6f9f2; border-top: 8px solid var(--emerald); }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+    }
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      line-height: 1.1;
+    }
+    .kpi-note {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+    }
+
+    /* Section blocks */
+    .section-block {
+      margin-bottom: 3rem;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 1.3rem 1.65rem;
+      border-bottom: var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: relative;
+    }
+    .section-header--vermilion { background: var(--vermilion); color: #fff; }
+    .section-header--cobalt { background: var(--cobalt); color: #fff; }
+    .section-header--marigold { background: var(--marigold); color: var(--ink); }
+    .section-header--emerald { background: var(--emerald); color: #fff; }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .section-num {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: var(--border);
+      border-radius: 12px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-4deg);
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      line-height: 1.1;
+    }
+    .section-subtitle {
+      margin: 0.15rem 0 0;
+      font-size: 0.92rem;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    .section-body {
+      padding: 1.65rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .info-box {
+      background: var(--paper);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .info-box h3,
+    .subsection-title {
+      margin: 0 0 0.65rem;
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .shape-dot {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: var(--border-thin);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .shape-sq {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: var(--border-thin);
+      transform: rotate(12deg);
+      flex-shrink: 0;
+    }
+
+    .info-box ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .info-box li + li {
+      margin-top: 0.45rem;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      font-weight: 700;
+      background: #efe6d5;
+      padding: 0.1em 0.35em;
+      border-radius: 5px;
+      border: 1px solid rgba(20, 18, 16, 0.2);
+    }
+
+    /* Code card */
+    .code-card {
+      border: var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #fffdf8;
+      box-shadow: var(--shadow-sm);
+    }
+    .code-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      background: var(--marigold);
+      border-bottom: var(--border-thin);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .code-card-bar--sky { background: var(--sky); }
+    .code-card-dots {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .code-card-dots span {
+      width: 11px;
+      height: 11px;
+      border: var(--border-thin);
+      border-radius: 50%;
+    }
+    .code-card-dots span:nth-child(1) { background: var(--vermilion); }
+    .code-card-dots span:nth-child(2) { background: #fff; }
+    .code-card-dots span:nth-child(3) { background: var(--emerald); }
+
+    pre {
+      margin: 0;
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .kw { color: #b82100; font-weight: 800; }
+    .tp { color: #0e3bcc; font-weight: 800; }
+    .cm { color: #5b554c; font-style: italic; }
+    .num { color: #007351; font-weight: 800; }
+
+    /* Interactive Visualizer panels */
+    .viz-panel {
+      background: var(--paper-alt);
+      border: var(--border);
+      border-radius: 16px;
+      padding: 1.2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .viz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 0.42rem 0.82rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: var(--border-thin);
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.1s ease, background-color 0.12s ease;
+    }
+    .btn:hover:not(:disabled),
+    .btn:focus-visible:not(:disabled) {
+      background: var(--marigold);
+      transform: translate(-1px, -1px);
+      outline: none;
+    }
+    .btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn--primary {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .btn--primary:hover:not(:disabled) {
+      background: #008f66;
+      color: #fff;
+    }
+    .btn--tab-active {
+      background: var(--cobalt);
+      color: #fff;
+    }
+    .btn--tab-active:hover:not(:disabled) {
+      background: var(--cobalt);
+      color: #fff;
+    }
+
+    /* Insertion sort bars */
+    .bars-stage {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.6rem;
+      align-items: end;
+      min-height: 220px;
+      padding: 1.25rem 0.85rem 0.85rem;
+      background: var(--surface);
+      border: var(--border-thin);
+      border-radius: 12px;
+      margin-bottom: 0.9rem;
+    }
+
+    .bar-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .bar {
+      width: 100%;
+      border: var(--border-thin);
+      border-radius: 10px 10px 4px 4px;
+      background: #e9e0cf;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 0.4rem;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 0.92rem;
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.28s ease, background-color 0.28s ease, height 0.28s ease;
+    }
+    .bar--sorted { background: var(--emerald); color: #fff; }
+    .bar--actual {
+      background: var(--marigold);
+      color: var(--ink);
+      transform: translateY(-10px);
+    }
+    .bar--moved { background: var(--vermilion); color: #fff; }
+
+    .bar-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+    .bar-name {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Binary search boxes */
+    .bs-stage {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.55rem;
+      padding: 1.25rem 0.85rem;
+      background: var(--surface);
+      border: var(--border-thin);
+      border-radius: 12px;
+      margin-bottom: 0.9rem;
+    }
+
+    .bs-cell {
+      border: var(--border-thin);
+      border-radius: 12px;
+      padding: 0.7rem 0.35rem;
+      text-align: center;
+      background: var(--paper);
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.22s ease, opacity 0.22s ease, background-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      min-width: 0;
+    }
+    .bs-cell--in { background: #e8efff; }
+    .bs-cell--mid {
+      background: var(--marigold);
+      transform: translateY(-8px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .bs-cell--found {
+      background: var(--emerald);
+      color: #fff;
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .bs-cell--out {
+      opacity: 0.36;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f2ece1,
+        #f2ece1 6px,
+        #e2d7c5 6px,
+        #e2d7c5 10px
+      );
+      box-shadow: none;
+    }
+    .bs-code {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+    .bs-idx {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .bs-pointers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.2rem;
+      min-height: 1.35rem;
+      margin-top: 0.2rem;
+    }
+    .ptr {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 0.1rem 0.32rem;
+      border-radius: 5px;
+      border: 1.5px solid var(--ink);
+      text-transform: uppercase;
+    }
+    .ptr--i { background: var(--cobalt); color: #fff; }
+    .ptr--m { background: var(--coral); color: var(--ink); }
+    .ptr--f { background: var(--vermilion); color: #fff; }
+
+    .viz-readout {
+      background: var(--surface);
+      border: var(--border-thin);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.94rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border: var(--border-thin);
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Responsive data tables (modern-web-guidance: sticky headers + @container stacked layout) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(520px, 80vh);
+      container-type: inline-size;
+      border: var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-wrapper:focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.9rem;
+    }
+
+    caption {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-weight: 900;
+      font-size: 0.92rem;
+      background: var(--paper);
+      border-bottom: var(--border-thin);
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 0.7rem 0.85rem;
+      background: var(--marigold);
+      color: var(--ink);
+      font-weight: 900;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: var(--border-thin);
+      white-space: nowrap;
+    }
+    thead th + th {
+      border-left: 1.5px solid var(--ink);
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0.68rem 0.85rem;
+      border-bottom: 1.5px solid rgba(20, 18, 16, 0.18);
+      vertical-align: top;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: #fff8ea;
+      font-weight: 900;
+      text-align: left;
+      border-right: 1.5px solid rgba(20, 18, 16, 0.25);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: #fffaf0;
+    }
+
+    .mono-seq {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-ok {
+      display: inline-block;
+      background: var(--emerald);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.5rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+    }
+    .badge-miss {
+      display: inline-block;
+      background: var(--coral);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 0.15rem 0.5rem;
+      border: 1.5px solid var(--ink);
+      border-radius: 6px;
+    }
+
+    @container (width < 640px) {
+      table, thead, tbody, tr, th, td {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tbody tr {
+        margin: 0.75rem;
+        border: var(--border-thin);
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--marigold);
+        border-right: none;
+        border-bottom: var(--border-thin);
+      }
+      tbody td {
+        border-bottom: 1px dashed rgba(20, 18, 16, 0.25);
+        white-space: normal;
+      }
+      tbody td::before {
+        content: attr(data-label) ": ";
+        font-weight: 900;
+        color: var(--ink-soft);
+      }
+      .mono-seq {
+        white-space: normal;
+      }
+    }
+
+    /* Complexity visual chart */
+    .chart-card {
+      background: var(--paper);
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+    }
+    .chart-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Console output sheet */
+    .console-sheet {
+      border: var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fffdf7;
+      box-shadow: var(--shadow);
+    }
+    .console-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.65rem 1rem;
+      background: var(--coral);
+      border-bottom: var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+    .console-cmd {
+      padding: 0.75rem 1.1rem;
+      background: #fff3b0;
+      border-bottom: var(--border-thin);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 800;
+      overflow-x: auto;
+    }
+    .console-out {
+      padding: 1.1rem 1.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.65;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          #fffdf7,
+          #fffdf7 28px,
+          #f5eee1 28px,
+          #f5eee1 29px
+        );
+    }
+    .out-ok {
+      display: inline-block;
+      background: #d2f6ea;
+      border-bottom: 3px solid var(--emerald);
+      padding-inline: 0.25rem;
+      font-weight: 800;
+    }
+    .out-miss {
+      display: inline-block;
+      background: #ffe0ec;
+      border-bottom: 3px solid var(--coral);
+      padding-inline: 0.25rem;
+      font-weight: 800;
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.15rem 1.4rem;
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .bars-stage {
+        gap: 0.35rem;
+      }
+      .bar {
+        font-size: 0.76rem;
+      }
+      .bs-stage {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .bs-stage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .bar-name {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ribbon" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="container">
+    <nav class="topbar" aria-label="Navegación principal">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>EDA Unidad 3 · CDS-0202</span>
+      </div>
+      <div class="nav-links">
+        <a href="#todo-1">TODO 1</a>
+        <a href="#todo-2">TODO 2</a>
+        <a href="#complejidad">Complejidad</a>
+        <a href="#consola">Consola</a>
+        <button type="button" class="btn-motion" id="toggle-motion">Pausar animaciones</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <div>
+          <div class="kicker-row">
+            <span class="tag tag--vermilion">ESPAM MFL</span>
+            <span class="tag tag--cobalt">Evaluación Sumativa U3</span>
+            <span class="tag tag--emerald">Verificado en consola</span>
+          </div>
+          <h1>
+            Explicación visual de
+            <span class="hl-vermilion">TODO 1</span>
+            y
+            <span class="hl-cobalt">TODO 2</span>
+          </h1>
+          <p class="hero-desc">
+            Reporte interactivo generado por la skill propia <code>explicar-resolucion-todos</code> a partir de
+            <code>src/OrganizadorCatalogo.java</code> y <code>src/AppEvaluacionEdaU3.java</code>.
+            Reúne las trazas completas de <strong>Insertion Sort</strong> y <strong>Búsqueda Binaria</strong>,
+            su análisis de complejidad y la salida real ejecutada en Java.
+          </p>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-pill">
+            <small>Asignatura</small>
+            <strong>Estructuras de Datos y Algoritmos</strong>
+          </div>
+          <div class="meta-pill">
+            <small>Docente</small>
+            <strong>Ing. Luiggi Jalca Saltos</strong>
+          </div>
+          <div class="meta-pill">
+            <small>Conjunto de prueba</small>
+            <strong>7 lotes (LoteProducto[])</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 380 340" role="img">
+          <!-- Abstract geometric grid representing data partitions & ordering -->
+          <rect x="18" y="18" width="344" height="304" rx="18" fill="#fffaf0" stroke="#141210" stroke-width="4"/>
+          <path d="M18 220 Q120 120 220 220 T362 170 L362 322 L18 322 Z" fill="#33c5ff" stroke="#141210" stroke-width="3"/>
+          <path d="M18 270 L180 110 L290 322 L18 322 Z" fill="#ff5c9e" stroke="#141210" stroke-width="3" opacity="0.92"/>
+
+          <!-- Floating Bauhaus shapes -->
+          <g class="anim-spin">
+            <circle cx="290" cy="96" r="50" fill="#1e4dff" stroke="#141210" stroke-width="4"/>
+            <path d="M290 46 A50 50 0 0 1 340 96 L290 96 Z" fill="#ffd200" stroke="#141210" stroke-width="3"/>
+            <circle cx="290" cy="96" r="14" fill="#fffaf0" stroke="#141210" stroke-width="3"/>
+          </g>
+
+          <!-- Abstract sorted bars (TODO 1) -->
+          <g class="anim-float">
+            <rect x="46" y="186" width="24" height="90" rx="5" fill="#00a878" stroke="#141210" stroke-width="3"/>
+            <rect x="78" y="162" width="24" height="114" rx="5" fill="#00a878" stroke="#141210" stroke-width="3"/>
+            <rect x="110" y="136" width="24" height="140" rx="5" fill="#ffd200" stroke="#141210" stroke-width="3"/>
+            <rect x="142" y="108" width="24" height="168" rx="5" fill="#ff4b2b" stroke="#141210" stroke-width="3"/>
+            <rect x="174" y="82" width="24" height="194" rx="5" fill="#1e4dff" stroke="#141210" stroke-width="3"/>
+          </g>
+
+          <!-- Abstract pointer triangle & target ring (TODO 2) -->
+          <g class="anim-tilt">
+            <polygon points="245,190 315,190 280,250" fill="#ff4b2b" stroke="#141210" stroke-width="4"/>
+            <circle cx="280" cy="212" r="9" fill="#ffd200" stroke="#141210" stroke-width="3"/>
+          </g>
+
+          <g class="anim-float-delay">
+            <rect x="44" y="42" width="96" height="32" rx="16" fill="#ff4b2b" stroke="#141210" stroke-width="3"/>
+            <text x="92" y="63" text-anchor="middle" fill="#fff" font-family="Arial Black, sans-serif" font-size="13">O(log n)</text>
+          </g>
+
+          <!-- Diagonal kinetic stripes -->
+          <line x1="215" y1="274" x2="342" y2="274" stroke="#141210" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="222" cy="296" r="8" fill="#ffd200" stroke="#141210" stroke-width="3"/>
+          <circle cx="250" cy="296" r="8" fill="#00a878" stroke="#141210" stroke-width="3"/>
+          <circle cx="278" cy="296" r="8" fill="#ff5c9e" stroke="#141210" stroke-width="3"/>
+          <circle cx="306" cy="296" r="8" fill="#1e4dff" stroke="#141210" stroke-width="3"/>
+          <circle cx="334" cy="296" r="8" fill="#ff4b2b" stroke="#141210" stroke-width="3"/>
+        </svg>
+      </div>
+    </header>
+
+    <section class="kpi-strip" aria-label="Resumen de métricas">
+      <div class="kpi-card kpi-card--1">
+        <span class="kpi-label">TODO 1 · Algoritmo</span>
+        <span class="kpi-value">Insertion Sort</span>
+        <span class="kpi-note">16 comparaciones · 12 desplazamientos</span>
+      </div>
+      <div class="kpi-card kpi-card--2">
+        <span class="kpi-label">TODO 2 · Algoritmo</span>
+        <span class="kpi-value">Búsqueda Binaria</span>
+        <span class="kpi-note">Fórmula segura contra overflow</span>
+      </div>
+      <div class="kpi-card kpi-card--3">
+        <span class="kpi-label">Búsqueda 360</span>
+        <span class="kpi-value">Índice 3</span>
+        <span class="kpi-note">Hallado en solo 1 iteración</span>
+      </div>
+      <div class="kpi-card kpi-card--4">
+        <span class="kpi-label">Búsqueda 999</span>
+        <span class="kpi-value">Índice -1</span>
+        <span class="kpi-note">Descartado en 3 iteraciones</span>
+      </div>
+    </section>
+
+    <!-- TODO 1 -->
+    <section class="section-block" id="todo-1">
+      <div class="section-header section-header--vermilion">
+        <div class="section-title-group">
+          <div class="section-num">01</div>
+          <div>
+            <h2>TODO 1 — Ordenamiento ascendente por código</h2>
+            <p class="section-subtitle">OrganizadorCatalogo.ordenarPorCodigo(LoteProducto[] catalogo)</p>
+          </div>
+        </div>
+        <span class="tag" style="background:#fff;color:var(--ink);">Insertion Sort · In-Place · Estable</span>
+      </div>
+
+      <div class="section-body">
+        <div class="two-col">
+          <div class="info-box">
+            <h3><span class="shape-dot" style="background:var(--vermilion);"></span> Lógica aplicada</h3>
+            <ul>
+              <li><strong>Validación inicial:</strong> si <code>catalogo == null || catalogo.length &lt; 2</code>, el método retorna inmediatamente porque un arreglo nulo, vacío o de un solo elemento ya está ordenado.</li>
+              <li><strong>Invariante:</strong> al comenzar cada iteración <code>i</code>, el subarreglo izquierdo <code>catalogo[0..i-1]</code> ya se encuentra ordenado ascendentemente por <code>codigo</code>.</li>
+              <li><strong>Comparación con <code>compareTo</code>:</strong> toma <code>actual = catalogo[i]</code> y desplaza a la derecha todos los elementos mayores usando <code>catalogo[j].compareTo(actual) &gt; 0</code> (que internamente ejecuta <code>Integer.compare(this.codigo, otro.codigo)</code>).</li>
+              <li><strong>Inserción:</strong> coloca <code>actual</code> en la posición <code>j + 1</code>. Al usar comparación estricta (<code>&gt; 0</code>), preserva el orden relativo de códigos iguales (algoritmo <strong>estable</strong>).</li>
+            </ul>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-bar">
+              <span>src/OrganizadorCatalogo.java</span>
+              <span class="code-card-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+<pre><span class="kw">public void</span> ordenarPorCodigo(<span class="tp">LoteProducto</span>[] catalogo) {
+    <span class="kw">if</span> (catalogo == <span class="kw">null</span> || catalogo.length &lt; <span class="num">2</span>) {
+        <span class="kw">return</span>;
+    }
+
+    <span class="cm">// Insertion Sort ascendente por codigo usando compareTo(...)</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">1</span>; i &lt; catalogo.length; i++) {
+        <span class="tp">LoteProducto</span> actual = catalogo[i];
+        <span class="kw">int</span> j = i - <span class="num">1</span>;
+
+        <span class="kw">while</span> (j &gt;= <span class="num">0</span> &amp;&amp; catalogo[j].compareTo(actual) &gt; <span class="num">0</span>) {
+            catalogo[j + <span class="num">1</span>] = catalogo[j];
+            j--;
+        }
+        catalogo[j + <span class="num">1</span>] = actual;
+    }
+}</pre>
+          </div>
+        </div>
+
+        <!-- Interactive visualizer for Insertion Sort -->
+        <div class="viz-panel" aria-label="Explorador interactivo de Insertion Sort">
+          <div class="viz-top">
+            <strong style="font-size:0.98rem;">Explorador interactivo · Pasadas de Insertion Sort</strong>
+            <div class="controls">
+              <button type="button" class="btn" id="is-prev">Anterior</button>
+              <button type="button" class="btn btn--primary" id="is-play">Reproducir</button>
+              <button type="button" class="btn" id="is-next">Siguiente</button>
+              <button type="button" class="btn" id="is-reset">Reiniciar</button>
+            </div>
+          </div>
+          <div class="bars-stage" id="is-bars" role="img" aria-label="Barras representando los códigos del catálogo durante el ordenamiento"></div>
+          <div class="viz-readout" id="is-readout" aria-live="polite"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--emerald);"></span> Subarreglo ordenado</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--marigold);"></span> Elemento insertado (<code>actual</code>)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--vermilion);"></span> Desplazados a la derecha</span>
+            <span class="legend-item"><span class="swatch" style="background:#e9e0cf;"></span> Pendientes</span>
+          </div>
+        </div>
+
+        <!-- Full static trace table -->
+        <div tabindex="0" role="region" aria-labelledby="t1-caption" class="table-wrapper">
+          <table>
+            <caption id="t1-caption">Traza completa de Insertion Sort sobre los 7 lotes de AppEvaluacionEdaU3.java</caption>
+            <thead>
+              <tr>
+                <th>Paso</th>
+                <th>Elemento actual</th>
+                <th>Comparaciones</th>
+                <th>Desplazamientos</th>
+                <th>Estado del arreglo (códigos)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Inicial</th>
+                <td data-label="Elemento actual">—</td>
+                <td data-label="Comparaciones">0</td>
+                <td data-label="Desplazamientos">0</td>
+                <td data-label="Estado" class="mono-seq">[420, 115, 780, 230, 510, 105, 360]</td>
+              </tr>
+              <tr>
+                <th>i = 1</th>
+                <td data-label="Elemento actual"><code>115</code> · Cafe Arabe</td>
+                <td data-label="Comparaciones">1 (420 &gt; 115)</td>
+                <td data-label="Desplazamientos">1 (420 → [1])</td>
+                <td data-label="Estado" class="mono-seq">[<strong>115</strong>, 420, 780, 230, 510, 105, 360]</td>
+              </tr>
+              <tr>
+                <th>i = 2</th>
+                <td data-label="Elemento actual"><code>780</code> · Camaron Entero</td>
+                <td data-label="Comparaciones">1 (420 ≤ 780)</td>
+                <td data-label="Desplazamientos">0</td>
+                <td data-label="Estado" class="mono-seq">[115, 420, <strong>780</strong>, 230, 510, 105, 360]</td>
+              </tr>
+              <tr>
+                <th>i = 3</th>
+                <td data-label="Elemento actual"><code>230</code> · Atun Lomo</td>
+                <td data-label="Comparaciones">3 (780, 420, 115)</td>
+                <td data-label="Desplazamientos">2 (780→[3], 420→[2])</td>
+                <td data-label="Estado" class="mono-seq">[115, <strong>230</strong>, 420, 780, 510, 105, 360]</td>
+              </tr>
+              <tr>
+                <th>i = 4</th>
+                <td data-label="Elemento actual"><code>510</code> · Banano Export</td>
+                <td data-label="Comparaciones">2 (780, 420)</td>
+                <td data-label="Desplazamientos">1 (780 → [4])</td>
+                <td data-label="Estado" class="mono-seq">[115, 230, 420, <strong>510</strong>, 780, 105, 360]</td>
+              </tr>
+              <tr>
+                <th>i = 5</th>
+                <td data-label="Elemento actual"><code>105</code> · Maiz Duro</td>
+                <td data-label="Comparaciones">5 (780, 510, 420, 230, 115)</td>
+                <td data-label="Desplazamientos">5 (todos → +1)</td>
+                <td data-label="Estado" class="mono-seq">[<strong>105</strong>, 115, 230, 420, 510, 780, 360]</td>
+              </tr>
+              <tr>
+                <th>i = 6</th>
+                <td data-label="Elemento actual"><code>360</code> · Yuca Fresca</td>
+                <td data-label="Comparaciones">4 (780, 510, 420, 230)</td>
+                <td data-label="Desplazamientos">3 (780→[6], 510→[5], 420→[4])</td>
+                <td data-label="Estado" class="mono-seq">[105, 115, 230, <strong>360</strong>, 420, 510, 780]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TODO 2 -->
+    <section class="section-block" id="todo-2">
+      <div class="section-header section-header--cobalt">
+        <div class="section-title-group">
+          <div class="section-num">02</div>
+          <div>
+            <h2>TODO 2 — Búsqueda binaria sobre catálogo ordenado</h2>
+            <p class="section-subtitle">OrganizadorCatalogo.buscarPorCodigoBinaria(LoteProducto[] catalogoOrdenado, int codigoBuscado)</p>
+          </div>
+        </div>
+        <span class="tag" style="background:var(--marigold);color:var(--ink);">O(log n) · Iterativa · Segura</span>
+      </div>
+
+      <div class="section-body">
+        <div class="two-col">
+          <div class="info-box">
+            <h3><span class="shape-sq" style="background:var(--cobalt);"></span> Lógica y fórmula clave</h3>
+            <ul>
+              <li><strong>Precondición:</strong> el arreglo debe estar ordenado ascendentemente por <code>codigo</code> (garantizado por <code>TODO 1</code>). Si es <code>null</code> o vacío, devuelve <code>-1</code>.</li>
+              <li><strong>Cálculo del punto medio:</strong> se usa <code>medio = inicio + (fin - inicio) / 2</code> en lugar de <code>(inicio + fin) / 2</code> para evitar desbordamiento entero (<em>integer overflow</em>) en arreglos grandes.</li>
+              <li><strong>Reglas de descarte por iteración:</strong>
+                <ul>
+                  <li>Si <code>codigoMedio == codigoBuscado</code> → retorna <code>medio</code>.</li>
+                  <li>Si <code>codigoMedio &lt; codigoBuscado</code> → busca en la mitad derecha (<code>inicio = medio + 1</code>).</li>
+                  <li>Si <code>codigoMedio &gt; codigoBuscado</code> → busca en la mitad izquierda (<code>fin = medio - 1</code>).</li>
+                </ul>
+              </li>
+              <li><strong>Parada:</strong> cuando <code>inicio &gt; fin</code> el espacio de búsqueda queda vacío y retorna <code>-1</code>.</li>
+            </ul>
+          </div>
+
+          <div class="code-card">
+            <div class="code-card-bar code-card-bar--sky">
+              <span>src/OrganizadorCatalogo.java</span>
+              <span class="code-card-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+<pre><span class="kw">public int</span> buscarPorCodigoBinaria(<span class="tp">LoteProducto</span>[] catalogoOrdenado, <span class="kw">int</span> codigoBuscado) {
+    <span class="kw">if</span> (catalogoOrdenado == <span class="kw">null</span> || catalogoOrdenado.length == <span class="num">0</span>) {
+        <span class="kw">return</span> -<span class="num">1</span>;
+    }
+
+    <span class="kw">int</span> inicio = <span class="num">0</span>;
+    <span class="kw">int</span> fin = catalogoOrdenado.length - <span class="num">1</span>;
+
+    <span class="kw">while</span> (inicio &lt;= fin) {
+        <span class="kw">int</span> medio = inicio + (fin - inicio) / <span class="num">2</span>;
+        <span class="kw">int</span> codigoMedio = catalogoOrdenado[medio].getCodigo();
+
+        <span class="kw">if</span> (codigoMedio == codigoBuscado) {
+            <span class="kw">return</span> medio;
+        } <span class="kw">else if</span> (codigoMedio &lt; codigoBuscado) {
+            inicio = medio + <span class="num">1</span>;
+        } <span class="kw">else</span> {
+            fin = medio - <span class="num">1</span>;
+        }
+    }
+
+    <span class="kw">return</span> -<span class="num">1</span>;
+}</pre>
+          </div>
+        </div>
+
+        <!-- Interactive Binary Search stepper -->
+        <div class="viz-panel" aria-label="Explorador interactivo de búsqueda binaria">
+          <div class="viz-top">
+            <div class="controls" role="group" aria-label="Escenario de búsqueda">
+              <button type="button" class="btn btn--tab-active" id="bs-case-360">Buscar 360 (existente)</button>
+              <button type="button" class="btn" id="bs-case-999">Buscar 999 (ausente)</button>
+            </div>
+            <div class="controls">
+              <button type="button" class="btn" id="bs-prev">Anterior</button>
+              <button type="button" class="btn btn--primary" id="bs-play">Reproducir</button>
+              <button type="button" class="btn" id="bs-next">Siguiente</button>
+            </div>
+          </div>
+          <div class="bs-stage" id="bs-stage"></div>
+          <div class="viz-readout" id="bs-readout" aria-live="polite"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="ptr ptr--i">I</span> <code>inicio</code></span>
+            <span class="legend-item"><span class="ptr ptr--m">M</span> <code>medio</code></span>
+            <span class="legend-item"><span class="ptr ptr--f">F</span> <code>fin</code></span>
+            <span class="legend-item"><span class="swatch" style="background:var(--marigold);"></span> Evaluado</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--emerald);"></span> Encontrado</span>
+            <span class="legend-item"><span class="swatch" style="background:#e2d7c5;"></span> Rango descartado</span>
+          </div>
+        </div>
+
+        <!-- Two static trace tables side by side on wide screens -->
+        <div class="two-col">
+          <div tabindex="0" role="region" aria-labelledby="t2a-caption" class="table-wrapper">
+            <table>
+              <caption id="t2a-caption">Caso A · codigoExistente = 360</caption>
+              <thead>
+                <tr>
+                  <th>Iter.</th>
+                  <th>inicio</th>
+                  <th>fin</th>
+                  <th>medio</th>
+                  <th>codigo[medio]</th>
+                  <th>Decisión</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>1</th>
+                  <td data-label="inicio">0</td>
+                  <td data-label="fin">6</td>
+                  <td data-label="medio">3</td>
+                  <td data-label="codigo[medio]"><code>360</code></td>
+                  <td data-label="Decisión"><span class="badge-ok">360 == 360 → retorna 3</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="t2b-caption" class="table-wrapper">
+            <table>
+              <caption id="t2b-caption">Caso B · codigoAusente = 999</caption>
+              <thead>
+                <tr>
+                  <th>Iter.</th>
+                  <th>inicio</th>
+                  <th>fin</th>
+                  <th>medio</th>
+                  <th>codigo[medio]</th>
+                  <th>Decisión</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>1</th>
+                  <td data-label="inicio">0</td>
+                  <td data-label="fin">6</td>
+                  <td data-label="medio">3</td>
+                  <td data-label="codigo[medio]"><code>360</code></td>
+                  <td data-label="Decisión">360 &lt; 999 → <code>inicio = 4</code></td>
+                </tr>
+                <tr>
+                  <th>2</th>
+                  <td data-label="inicio">4</td>
+                  <td data-label="fin">6</td>
+                  <td data-label="medio">5</td>
+                  <td data-label="codigo[medio]"><code>510</code></td>
+                  <td data-label="Decisión">510 &lt; 999 → <code>inicio = 6</code></td>
+                </tr>
+                <tr>
+                  <th>3</th>
+                  <td data-label="inicio">6</td>
+                  <td data-label="fin">6</td>
+                  <td data-label="medio">6</td>
+                  <td data-label="codigo[medio]"><code>780</code></td>
+                  <td data-label="Decisión">780 &lt; 999 → <code>inicio = 7</code></td>
+                </tr>
+                <tr>
+                  <th>Fin</th>
+                  <td data-label="inicio">7</td>
+                  <td data-label="fin">6</td>
+                  <td data-label="medio">—</td>
+                  <td data-label="codigo[medio]">—</td>
+                  <td data-label="Decisión"><span class="badge-miss">inicio &gt; fin → retorna -1</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complexity Analysis -->
+    <section class="section-block" id="complejidad">
+      <div class="section-header section-header--marigold">
+        <div class="section-title-group">
+          <div class="section-num">03</div>
+          <div>
+            <h2>Complejidad temporal y espacial</h2>
+            <p class="section-subtitle">Comparativa asintótica y justificación teórica</p>
+          </div>
+        </div>
+        <span class="tag tag--coral">Espacio auxiliar O(1) en ambos</span>
+      </div>
+
+      <div class="section-body">
+        <div tabindex="0" role="region" aria-labelledby="t3-caption" class="table-wrapper">
+          <table>
+            <caption id="t3-caption">Análisis de complejidad de TODO 1 y TODO 2</caption>
+            <thead>
+              <tr>
+                <th>Método</th>
+                <th>Mejor caso</th>
+                <th>Promedio</th>
+                <th>Peor caso</th>
+                <th>Espacio auxiliar</th>
+                <th>Justificación</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>TODO 1<br><code>ordenarPorCodigo</code></th>
+                <td data-label="Mejor caso"><strong>O(n)</strong></td>
+                <td data-label="Promedio"><strong>O(n²)</strong></td>
+                <td data-label="Peor caso"><strong>O(n²)</strong></td>
+                <td data-label="Espacio auxiliar"><strong>O(1)</strong></td>
+                <td data-label="Justificación">Si el arreglo ya está ordenado, el ciclo interno falla en la primera comparación por pasada (n−1). En orden inverso realiza hasta n(n−1)/2 desplazamientos. Solo usa <code>actual</code> y <code>j</code>.</td>
+              </tr>
+              <tr>
+                <th>TODO 2<br><code>buscarPorCodigoBinaria</code></th>
+                <td data-label="Mejor caso"><strong>O(1)</strong></td>
+                <td data-label="Promedio"><strong>O(log n)</strong></td>
+                <td data-label="Peor caso"><strong>O(log n)</strong></td>
+                <td data-label="Espacio auxiliar"><strong>O(1)</strong></td>
+                <td data-label="Justificación">Acierta en 1 paso si el valor está en <code>medio</code> (como <code>360</code>). En cada fallo descarta la mitad del rango: máximo ⌊log₂(n)⌋ + 1 pasos (para n = 7, máximo 3). Solo usa variables escalares.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col">
+          <div class="chart-card">
+            <h3 class="subsection-title"><span class="shape-dot" style="background:var(--cobalt);"></span> Curvas de crecimiento relativo (ilustrativo)</h3>
+            <svg viewBox="0 0 460 220" role="img" aria-label="Gráfica comparativa entre crecimiento cuadrático O(n^2), lineal O(n) y logarítmico O(log n)">
+              <rect x="0" y="0" width="460" height="220" rx="12" fill="#fffdf8" stroke="#141210" stroke-width="2.5"/>
+              <!-- Grid -->
+              <g stroke="rgba(20,18,16,0.12)" stroke-width="1">
+                <line x1="54" y1="30" x2="430" y2="30"/>
+                <line x1="54" y1="70" x2="430" y2="70"/>
+                <line x1="54" y1="110" x2="430" y2="110"/>
+                <line x1="54" y1="150" x2="430" y2="150"/>
+                <line x1="148" y1="24" x2="148" y2="184"/>
+                <line x1="242" y1="24" x2="242" y2="184"/>
+                <line x1="336" y1="24" x2="336" y2="184"/>
+              </g>
+              <!-- Axes -->
+              <line x1="54" y1="184" x2="434" y2="184" stroke="#141210" stroke-width="3"/>
+              <line x1="54" y1="184" x2="54" y2="20" stroke="#141210" stroke-width="3"/>
+              <!-- O(n^2) -->
+              <path d="M54 184 Q 160 176 235 120 T 345 26" fill="none" stroke="#ff4b2b" stroke-width="4.5" stroke-linecap="round"/>
+              <text x="352" y="34" font-family="Arial Black, sans-serif" font-size="13" fill="#ff4b2b">O(n²)</text>
+              <!-- O(n) -->
+              <line x1="54" y1="184" x2="424" y2="96" stroke="#ffd200" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="54" y1="184" x2="424" y2="96" stroke="#141210" stroke-width="1" stroke-dasharray="4 4"/>
+              <text x="380" y="88" font-family="Arial Black, sans-serif" font-size="12" fill="#8f6b00">O(n)</text>
+              <!-- O(log n) -->
+              <path d="M54 184 Q 115 156 220 150 T 426 140" fill="none" stroke="#1e4dff" stroke-width="4.5" stroke-linecap="round"/>
+              <text x="364" y="132" font-family="Arial Black, sans-serif" font-size="12" fill="#1e4dff">O(log n)</text>
+              <!-- O(1) -->
+              <line x1="54" y1="173" x2="426" y2="173" stroke="#00a878" stroke-width="4" stroke-dasharray="8 6"/>
+              <text x="392" y="166" font-family="Arial Black, sans-serif" font-size="11" fill="#007a57">O(1)</text>
+              <!-- Labels -->
+              <text x="242" y="208" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#141210">Tamaño de entrada (n)</text>
+              <text x="22" y="106" text-anchor="middle" transform="rotate(-90 22 106)" font-family="sans-serif" font-size="12" font-weight="800" fill="#141210">Operaciones</text>
+            </svg>
+          </div>
+
+          <div class="info-box" style="background:#fff9d6;">
+            <h3><span class="shape-sq" style="background:var(--emerald);"></span> Lectura práctica para el catálogo</h3>
+            <ul>
+              <li>Para <code>n = 7</code> lotes, Insertion Sort resulta muy eficiente y limpio porque evita recursión y memoria adicional.</li>
+              <li>Una vez ordenado el arreglo, buscar cualquier código toma como máximo <strong>3 comparaciones</strong> en lugar de recorrer los 7 registros secuencialmente.</li>
+              <li>Si el catálogo creciera a <code>n = 1.000.000</code> lotes, la búsqueda binaria necesitaría como máximo <strong>20 comparaciones</strong> (<code>⌈log₂(1.000.000)⌉ = 20</code>), mientras Insertion Sort escalaría cuadráticamente y convendría migrar a Merge Sort <code>O(n log n)</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Console Output -->
+    <section class="section-block" id="consola">
+      <div class="section-header section-header--emerald">
+        <div class="section-title-group">
+          <div class="section-num">04</div>
+          <div>
+            <h2>Salida verificada en consola</h2>
+            <p class="section-subtitle">Ejecución literal de javac + java sobre src/*.java</p>
+          </div>
+        </div>
+        <span class="tag" style="background:#fff;color:var(--ink);">Exit code 0 · Sin advertencias</span>
+      </div>
+
+      <div class="section-body">
+        <div class="console-sheet">
+          <div class="console-bar">
+            <span>Terminal verificada · AppEvaluacionEdaU3</span>
+            <button type="button" class="btn" id="copy-cmd" style="padding:0.25rem 0.65rem;font-size:0.78rem;">Copiar comando</button>
+          </div>
+          <div class="console-cmd" id="cmd-text">javac -encoding UTF-8 -d bin src/*.java &amp;&amp; java -cp bin AppEvaluacionEdaU3</div>
+          <div class="console-out">
+Catalogo procesado:<br>
+Lote{codigo=105, nombre='Maiz Duro', stock=65}<br>
+Lote{codigo=115, nombre='Cafe Arabe', stock=50}<br>
+Lote{codigo=230, nombre='Atun Lomo', stock=40}<br>
+Lote{codigo=360, nombre='Yuca Fresca', stock=25}<br>
+Lote{codigo=420, nombre='Cacao Fino', stock=35}<br>
+Lote{codigo=510, nombre='Banano Export', stock=80}<br>
+Lote{codigo=780, nombre='Camaron Entero', stock=20}<br>
+<span class="out-ok">Busqueda codigo 360: indice 3</span><br>
+<span class="out-miss">Busqueda codigo 999: indice -1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Skill fuente: <code>.agents/skills/explicar-resolucion-todos/SKILL.md</code></span>
+      <span>ESPAM MFL · Ingeniería en Desarrollo de Software · 2026</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Motion pause/resume toggle (WCAG 2.2.2)
+      const motionBtn = document.getElementById("toggle-motion");
+      motionBtn.addEventListener("click", () => {
+        const paused = document.body.classList.toggle("motion-paused");
+        motionBtn.textContent = paused ? "Activar animaciones" : "Pausar animaciones";
+      });
+
+      // Copy command button
+      const copyBtn = document.getElementById("copy-cmd");
+      const cmdText = "javac -encoding UTF-8 -d bin src/*.java && java -cp bin AppEvaluacionEdaU3";
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(cmdText);
+          copyBtn.textContent = "Copiado";
+        } catch {
+          copyBtn.textContent = "No disponible";
+        }
+        setTimeout(() => { copyBtn.textContent = "Copiar comando"; }, 1800);
+      });
+
+      // ---- Interactive Insertion Sort data (matches src/AppEvaluacionEdaU3.java) ----
+      const lotes = {
+        105: "Maiz Duro",
+        115: "Cafe Arabe",
+        230: "Atun Lomo",
+        360: "Yuca Fresca",
+        420: "Cacao Fino",
+        510: "Banano Export",
+        780: "Camaron Entero"
+      };
+
+      const isSteps = [
+        {
+          arr: [420, 115, 780, 230, 510, 105, 360],
+          sortedEnd: 0,
+          actualIdx: -1,
+          moved: [],
+          title: "Estado inicial (sin ordenar)",
+          detail: "El subarreglo [0] = 420 se asume ordenado. Empezamos en i = 1."
+        },
+        {
+          arr: [115, 420, 780, 230, 510, 105, 360],
+          sortedEnd: 1,
+          actualIdx: 0,
+          moved: [1],
+          title: "Pasada i = 1 · actual = 115 (Cafe Arabe)",
+          detail: "420 > 115 se desplaza a índice [1]. Se inserta 115 en índice [0]."
+        },
+        {
+          arr: [115, 420, 780, 230, 510, 105, 360],
+          sortedEnd: 2,
+          actualIdx: 2,
+          moved: [],
+          title: "Pasada i = 2 · actual = 780 (Camaron Entero)",
+          detail: "420 ≤ 780: no requiere desplazamientos; 780 permanece en [2]."
+        },
+        {
+          arr: [115, 230, 420, 780, 510, 105, 360],
+          sortedEnd: 3,
+          actualIdx: 1,
+          moved: [2, 3],
+          title: "Pasada i = 3 · actual = 230 (Atun Lomo)",
+          detail: "780 y 420 se desplazan a la derecha; 230 se inserta en [1]."
+        },
+        {
+          arr: [115, 230, 420, 510, 780, 105, 360],
+          sortedEnd: 4,
+          actualIdx: 3,
+          moved: [4],
+          title: "Pasada i = 4 · actual = 510 (Banano Export)",
+          detail: "780 se desplaza a [4]; 510 se inserta en [3]."
+        },
+        {
+          arr: [105, 115, 230, 420, 510, 780, 360],
+          sortedEnd: 5,
+          actualIdx: 0,
+          moved: [1, 2, 3, 4, 5],
+          title: "Pasada i = 5 · actual = 105 (Maiz Duro)",
+          detail: "Es el menor código: los 5 elementos previos se desplazan +1 y 105 ocupa [0]."
+        },
+        {
+          arr: [105, 115, 230, 360, 420, 510, 780],
+          sortedEnd: 6,
+          actualIdx: 3,
+          moved: [4, 5, 6],
+          title: "Pasada i = 6 · actual = 360 (Yuca Fresca) — ¡Ordenado!",
+          detail: "780, 510 y 420 se desplazan a la derecha; 360 entra en [3]. Catálogo listo."
+        }
+      ];
+
+      let isIdx = 0;
+      let isTimer = null;
+      const isBarsEl = document.getElementById("is-bars");
+      const isReadoutEl = document.getElementById("is-readout");
+      const isPrevBtn = document.getElementById("is-prev");
+      const isNextBtn = document.getElementById("is-next");
+      const isPlayBtn = document.getElementById("is-play");
+      const isResetBtn = document.getElementById("is-reset");
+
+      function renderInsertion() {
+        const s = isSteps[isIdx];
+        isBarsEl.innerHTML = s.arr.map((code, idx) => {
+          const pct = Math.round(38 + ((code - 100) / 700) * 125);
+          let cls = "bar";
+          if (idx === s.actualIdx) cls += " bar--actual";
+          else if (s.moved.includes(idx)) cls += " bar--moved";
+          else if (idx <= s.sortedEnd) cls += " bar--sorted";
+          return `
+            <div class="bar-slot">
+              <div class="${cls}" style="height:${pct}px;">${code}</div>
+              <span class="bar-idx">[${idx}]</span>
+              <span class="bar-name" title="${lotes[code]}">${lotes[code]}</span>
+            </div>
+          `;
+        }).join("");
+
+        isReadoutEl.innerHTML = `
+          <div><strong>${s.title}</strong><br><span>${s.detail}</span></div>
+          <span class="tag tag--sky">Paso ${isIdx} / ${isSteps.length - 1}</span>
+        `;
+        isPrevBtn.disabled = isIdx === 0;
+        isNextBtn.disabled = isIdx === isSteps.length - 1;
+      }
+
+      function stopIsPlay() {
+        if (isTimer) {
+          clearInterval(isTimer);
+          isTimer = null;
+        }
+        isPlayBtn.textContent = "Reproducir";
+      }
+
+      isPrevBtn.addEventListener("click", () => { stopIsPlay(); if (isIdx > 0) { isIdx--; renderInsertion(); } });
+      isNextBtn.addEventListener("click", () => { stopIsPlay(); if (isIdx < isSteps.length - 1) { isIdx++; renderInsertion(); } });
+      isResetBtn.addEventListener("click", () => { stopIsPlay(); isIdx = 0; renderInsertion(); });
+      isPlayBtn.addEventListener("click", () => {
+        if (isTimer) { stopIsPlay(); return; }
+        if (isIdx === isSteps.length - 1) isIdx = 0;
+        renderInsertion();
+        isPlayBtn.textContent = "Pausar";
+        isTimer = setInterval(() => {
+          if (isIdx < isSteps.length - 1) {
+            isIdx++;
+            renderInsertion();
+          } else {
+            stopIsPlay();
+          }
+        }, 1250);
+      });
+
+      // ---- Interactive Binary Search data ----
+      const sortedCodes = [105, 115, 230, 360, 420, 510, 780];
+      const bsCases = {
+        360: [
+          {
+            inicio: 0, fin: 6, medio: 3, found: true, done: true,
+            title: "Iteración 1 · ¡Código encontrado!",
+            detail: "medio = 0 + (6 - 0) / 2 = 3 → codigo[3] = 360 == 360. Retorna índice 3."
+          }
+        ],
+        999: [
+          {
+            inicio: 0, fin: 6, medio: 3, found: false, done: false,
+            title: "Iteración 1 · Descarta mitad izquierda",
+            detail: "medio = 0 + (6 - 0) / 2 = 3 → codigo[3] = 360 < 999. Actualiza inicio = 4."
+          },
+          {
+            inicio: 4, fin: 6, medio: 5, found: false, done: false,
+            title: "Iteración 2 · Descarta mitad izquierda",
+            detail: "medio = 4 + (6 - 4) / 2 = 5 → codigo[5] = 510 < 999. Actualiza inicio = 6."
+          },
+          {
+            inicio: 6, fin: 6, medio: 6, found: false, done: false,
+            title: "Iteración 3 · Último candidato descartado",
+            detail: "medio = 6 + (6 - 6) / 2 = 6 → codigo[6] = 780 < 999. Actualiza inicio = 7."
+          },
+          {
+            inicio: 7, fin: 6, medio: -1, found: false, done: true,
+            title: "Condición de salida · No encontrado",
+            detail: "inicio (7) > fin (6): termina el ciclo while y retorna -1."
+          }
+        ]
+      };
+
+      let bsTarget = 360;
+      let bsIdx = 0;
+      let bsTimer = null;
+
+      const bsStageEl = document.getElementById("bs-stage");
+      const bsReadoutEl = document.getElementById("bs-readout");
+      const bsPrevBtn = document.getElementById("bs-prev");
+      const bsNextBtn = document.getElementById("bs-next");
+      const bsPlayBtn = document.getElementById("bs-play");
+      const bsTab360 = document.getElementById("bs-case-360");
+      const bsTab999 = document.getElementById("bs-case-999");
+
+      function renderBinarySearch() {
+        const steps = bsCases[bsTarget];
+        const s = steps[bsIdx];
+        bsStageEl.innerHTML = sortedCodes.map((code, idx) => {
+          const inRange = idx >= s.inicio && idx <= s.fin;
+          let cls = "bs-cell";
+          if (idx === s.medio && s.found) cls += " bs-cell--found";
+          else if (idx === s.medio) cls += " bs-cell--mid";
+          else if (inRange) cls += " bs-cell--in";
+          else cls += " bs-cell--out";
+
+          const ptrs = [];
+          if (idx === s.inicio) ptrs.push('<span class="ptr ptr--i">I</span>');
+          if (idx === s.medio) ptrs.push('<span class="ptr ptr--m">M</span>');
+          if (idx === s.fin) ptrs.push('<span class="ptr ptr--f">F</span>');
+
+          return `
+            <div class="${cls}">
+              <span class="bs-idx">[${idx}]</span>
+              <span class="bs-code">${code}</span>
+              <div class="bs-pointers">${ptrs.join("")}</div>
+            </div>
+          `;
+        }).join("");
+
+        bsReadoutEl.innerHTML = `
+          <div><strong>${s.title}</strong><br><span>${s.detail}</span></div>
+          <span class="tag ${s.found ? "tag--emerald" : s.done ? "tag--coral" : "tag--cobalt"}">
+            ${s.found ? "Retorna 3" : s.done ? "Retorna -1" : `Paso ${bsIdx + 1} / ${steps.length}`}
+          </span>
+        `;
+        bsPrevBtn.disabled = bsIdx === 0;
+        bsNextBtn.disabled = bsIdx === steps.length - 1;
+      }
+
+      function stopBsPlay() {
+        if (bsTimer) {
+          clearInterval(bsTimer);
+          bsTimer = null;
+        }
+        bsPlayBtn.textContent = "Reproducir";
+      }
+
+      function switchBsCase(target) {
+        stopBsPlay();
+        bsTarget = target;
+        bsIdx = 0;
+        bsTab360.classList.toggle("btn--tab-active", target === 360);
+        bsTab999.classList.toggle("btn--tab-active", target === 999);
+        renderBinarySearch();
+      }
+
+      bsTab360.addEventListener("click", () => switchBsCase(360));
+      bsTab999.addEventListener("click", () => switchBsCase(999));
+      bsPrevBtn.addEventListener("click", () => { stopBsPlay(); if (bsIdx > 0) { bsIdx--; renderBinarySearch(); } });
+      bsNextBtn.addEventListener("click", () => { stopBsPlay(); if (bsIdx < bsCases[bsTarget].length - 1) { bsIdx++; renderBinarySearch(); } });
+      bsPlayBtn.addEventListener("click", () => {
+        if (bsTimer) { stopBsPlay(); return; }
+        const steps = bsCases[bsTarget];
+        if (bsIdx === steps.length - 1) bsIdx = 0;
+        renderBinarySearch();
+        bsPlayBtn.textContent = "Pausar";
+        bsTimer = setInterval(() => {
+          if (bsIdx < steps.length - 1) {
+            bsIdx++;
+            renderBinarySearch();
+          } else {
+            stopBsPlay();
+          }
+        }, 1250);
+      });
+
+      renderInsertion();
+      renderBinarySearch();
+    })();
+  </script>
+</body>
+</html>
